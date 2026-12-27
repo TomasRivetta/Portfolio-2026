@@ -9,6 +9,8 @@ export type Project = {
   tags: string[];
   categories: ProjectCategory[];
   link?: string;
+  // Para proyectos sin demo publicada: links al código.
+  repos?: { label: string; url: string }[];
   featured?: boolean;
 };
 
@@ -44,6 +46,10 @@ export const projects: Project[] = [
     },
     tags: ["React", "Tailwind CSS", "Python", "Django", "PostgreSQL"],
     categories: ["backend", "fullstack"],
+    repos: [
+      { label: "frontend", url: "https://github.com/SantiagoArtaza/ManitasApp-FrontEnd" },
+      { label: "backend", url: "https://github.com/TomasRivetta/ManitasApp-BackEnd" },
+    ],
     featured: true,
   },
   {

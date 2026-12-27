@@ -74,6 +74,21 @@ export function Projects() {
                   <p className="mb-4 flex-1 text-sm leading-relaxed text-fg/80">
                     {project.desc[lang]}
                   </p>
+                  {project.repos && (
+                    <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                      {project.repos.map((repo) => (
+                        <a
+                          key={repo.url}
+                          href={repo.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="hover:text-accent"
+                        >
+                          [{repo.label}]
+                        </a>
+                      ))}
+                    </div>
+                  )}
                   <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <span key={tag} className="tag">
