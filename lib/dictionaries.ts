@@ -94,8 +94,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
     about: {
       title: "Sobre mí",
       subtitle: "Backend Developer orientado a automatización y procesamiento de datos",
-      // TODO: restaurar cuando curse el ISPC: " y estudiante de la Tecnicatura en Ciencia de Datos e Inteligencia Artificial en el ISPC"
-      p1: "Soy Python Developer y Técnico Universitario en Programación (UTN FRC).",
+      p1: "Soy Python Developer, Técnico Universitario en Programación (UTN FRC) y estudiante de la Tecnicatura en Ciencia de Datos e Inteligencia Artificial en el ISPC.",
       p2: "Me interesa especialmente backend engineering, arquitectura de software, data engineering y sistemas escalables.",
     },
     skills: {
@@ -166,8 +165,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
     about: {
       title: "About me",
       subtitle: "Backend Developer focused on automation and data processing",
-      // TODO: restore when attending ISPC: ", currently studying Data Science and Artificial Intelligence at ISPC"
-      p1: "I'm a Python Developer with a University Technical Degree in Programming (UTN FRC).",
+      p1: "I'm a Python Developer with a University Technical Degree in Programming (UTN FRC), currently studying Data Science and Artificial Intelligence at ISPC.",
       p2: "I'm especially interested in backend engineering, software architecture, data engineering and scalable systems.",
     },
     skills: {

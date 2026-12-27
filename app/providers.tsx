@@ -2,11 +2,12 @@
 
 import { ThemeProvider } from "next-themes";
 import { LangProvider } from "@/lib/lang-context";
+import type { Lang } from "@/lib/dictionaries";
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-      <LangProvider>{children}</LangProvider>
+      <LangProvider lang={lang}>{children}</LangProvider>
     </ThemeProvider>
   );
 }
