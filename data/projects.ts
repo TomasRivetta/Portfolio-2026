@@ -39,7 +39,7 @@ export const projects: Project[] = [
       es: "ManitasApp – Plataforma para Contratación de Servicios",
       en: "ManitasApp – Service Hiring Platform",
     },
-    type: { es: "Proyecto de tesis – UTN FRC", en: "Thesis project – UTN FRC" },
+    type: { es: "Proyecto de tesis en equipo – UTN FRC", en: "Team thesis project – UTN FRC" },
     desc: {
       es: "Plataforma web que conecta clientes con profesionales de servicios. Gestión de usuarios, roles, contratos, disponibilidad y pagos. Backend en Python con persistencia en PostgreSQL.",
       en: "Web platform that connects clients with service professionals. User management, roles, contracts, availability and payments. Python backend with PostgreSQL persistence.",
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     id: "funko",
     image: "/assets/funkoShop.webp",
     title: { es: "FunkoShop – Ecommerce de Funkos", en: "FunkoShop – Funko Pop E-Commerce" },
-    type: { es: "Proyecto final – Codo a Codo 4.0", en: "Final project – Codo a Codo 4.0" },
+    type: { es: "Proyecto final en equipo – Codo a Codo 4.0", en: "Team final project – Codo a Codo 4.0" },
     desc: {
       es: "Aplicación que simula un E-Commerce real, con CRUD completo de productos, registro e inicio de sesión, y panel administrativo para la tienda.",
       en: "A web application that simulates a real E-Commerce, with full product CRUD, registration/login, and an admin panel for the store.",

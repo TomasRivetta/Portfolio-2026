@@ -1,7 +1,7 @@
 "use client";
 
 import { useLang } from "@/lib/lang-context";
-import { skillGroups } from "@/data/skills";
+import { dailySkills, skillGroups } from "@/data/skills";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
 
@@ -13,7 +13,17 @@ export function Skills() {
       <div className="mx-auto max-w-5xl">
         <SectionHeading cmd="ls stack/" title={t.skills.title} subtitle={t.skills.subtitle} />
 
+        <Reveal className="card mb-6 p-6">
+          <h3 className="mb-4 text-sm text-muted"># {t.skills.daily}</h3>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 font-bold">
+            {dailySkills.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Reveal>
+
         <Reveal className="card p-6">
+          <h3 className="mb-4 text-sm text-muted"># {t.skills.also}</h3>
           <dl className="space-y-4">
             {skillGroups.map((group) => (
               <div key={group.key} className="grid gap-1 md:grid-cols-[110px_1fr] md:gap-4">

@@ -23,16 +23,12 @@ export type Dictionary = {
     subtitle: string;
     p1: string;
     p2: string;
-    p3: string;
-    p4: string;
-  };
-  contributions: {
-    title: string;
-    subtitle: string;
   };
   skills: {
     title: string;
     subtitle: string;
+    daily: string;
+    also: string;
     groups: {
       backend: string;
       data: string;
@@ -100,17 +96,13 @@ export const dictionaries: Record<Lang, Dictionary> = {
       subtitle: "Backend Developer orientado a automatización y procesamiento de datos",
       // TODO: restaurar cuando curse el ISPC: " y estudiante de la Tecnicatura en Ciencia de Datos e Inteligencia Artificial en el ISPC"
       p1: "Soy Python Developer y Técnico Universitario en Programación (UTN FRC).",
-      p2: "Actualmente trabajo en B2Gov, desarrollando soluciones para procesamiento de datos gubernamentales y licitaciones públicas utilizando el estándar OCDS.",
-      p3: "Trabajo diariamente construyendo scrapers, fetchers, APIs REST y pipelines de datos utilizando Python, FastAPI, PostgreSQL y Docker.",
-      p4: "Me interesa especialmente backend engineering, arquitectura de software, data engineering y sistemas escalables.",
-    },
-    contributions: {
-      title: "Cómo puedo ayudarte",
-      subtitle: "Áreas donde aporto más valor a un equipo o proyecto",
+      p2: "Me interesa especialmente backend engineering, arquitectura de software, data engineering y sistemas escalables.",
     },
     skills: {
       title: "Stack Tecnológico",
-      subtitle: "Tecnologías y herramientas que utilizo diariamente",
+      subtitle: "Tecnologías y herramientas con las que trabajo",
+      daily: "Uso a diario",
+      also: "También trabajé con",
       groups: {
         backend: "Backend",
         data: "Data",
@@ -176,17 +168,13 @@ export const dictionaries: Record<Lang, Dictionary> = {
       subtitle: "Backend Developer focused on automation and data processing",
       // TODO: restore when attending ISPC: ", currently studying Data Science and Artificial Intelligence at ISPC"
       p1: "I'm a Python Developer with a University Technical Degree in Programming (UTN FRC).",
-      p2: "I currently work at B2Gov, building solutions for government data processing and public tenders using the OCDS standard.",
-      p3: "I work daily building scrapers, fetchers, REST APIs and data pipelines using Python, FastAPI, PostgreSQL and Docker.",
-      p4: "I'm especially interested in backend engineering, software architecture, data engineering and scalable systems.",
-    },
-    contributions: {
-      title: "How I can help",
-      subtitle: "Areas where I bring the most value to a team or project",
+      p2: "I'm especially interested in backend engineering, software architecture, data engineering and scalable systems.",
     },
     skills: {
       title: "Tech Stack",
-      subtitle: "Technologies and tools I use daily",
+      subtitle: "Technologies and tools I work with",
+      daily: "I use daily",
+      also: "I've also worked with",
       groups: {
         backend: "Backend",
         data: "Data",
