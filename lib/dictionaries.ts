@@ -65,6 +65,9 @@ export type Dictionary = {
     message: string;
     messagePlaceholder: string;
     submit: string;
+    sending: string;
+    success: string;
+    error: string;
     directly: string;
   };
   footer: {
@@ -140,6 +143,9 @@ export const dictionaries: Record<Lang, Dictionary> = {
       message: "Mensaje",
       messagePlaceholder: "Contame sobre tu proyecto...",
       submit: "Enviar mensaje",
+      sending: "Enviando...",
+      success: "¡Gracias! Tu mensaje fue enviado.",
+      error: "No se pudo enviar el mensaje. Probá de nuevo o escribime directamente.",
       directly: "O escribime directamente",
     },
     footer: {
@@ -213,6 +219,9 @@ export const dictionaries: Record<Lang, Dictionary> = {
       message: "Message",
       messagePlaceholder: "Tell me about your project...",
       submit: "Send message",
+      sending: "Sending...",
+      success: "Thanks! Your message has been sent.",
+      error: "The message couldn't be sent. Try again or email me directly.",
       directly: "Or reach me directly",
     },
     footer: {

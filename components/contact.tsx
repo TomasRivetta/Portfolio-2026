@@ -9,21 +9,33 @@ import { Reveal } from "./reveal";
 const field =
   "border border-line bg-transparent px-3 py-2 outline-none transition-colors focus:border-accent";
 
+const emptyForm = { name: "", email: "", subject: "", message: "", "bot-field": "" };
+
 export function Contact() {
   const { t } = useLang();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    subject: t.contact.subjectOptions[0] as string,
-    message: "",
-  });
+  const [form, setForm] = useState(emptyForm);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const body = `${form.message}\n\n— ${form.name} (${form.email})`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
-      `[${form.subject}] Contacto desde el portfolio`
-    )}&body=${encodeURIComponent(body)}`;
+    setStatus("sending");
+    try {
+      // Netlify Forms recibe el POST en el HTML estático que declara el formulario.
+      const res = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          "form-name": "contacto",
+          ...form,
+          subject: form.subject || t.contact.subjectOptions[0],
+        }).toString(),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setForm(emptyForm);
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -37,6 +49,17 @@ export function Contact() {
 
         <Reveal>
           <form onSubmit={handleSubmit} className="card grid gap-5 p-6 md:grid-cols-2">
+            {/* Trampa para bots: una persona no ve este campo. */}
+            <input
+              name="bot-field"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={form["bot-field"]}
+              onChange={(e) => setForm({ ...form, "bot-field": e.target.value })}
+              className="hidden"
+            />
+
             <label className="flex flex-col gap-1 text-sm text-muted">
               --{t.contact.name.toLowerCase()}
               <input
@@ -87,10 +110,16 @@ export function Contact() {
 
             <button
               type="submit"
-              className="border border-accent px-6 py-3 font-bold text-accent transition-colors hover:bg-accent hover:text-bg md:col-span-2"
+              disabled={status === "sending"}
+              className="border border-accent px-6 py-3 font-bold text-accent transition-colors hover:bg-accent hover:text-bg disabled:opacity-50 md:col-span-2"
             >
-              &gt; {t.contact.submit}
+              &gt; {status === "sending" ? t.contact.sending : t.contact.submit}
             </button>
+
+            <p role="status" className="text-sm text-accent empty:hidden md:col-span-2">
+              {status === "sent" && t.contact.success}
+              {status === "error" && t.contact.error}
+            </p>
           </form>
         </Reveal>
 
