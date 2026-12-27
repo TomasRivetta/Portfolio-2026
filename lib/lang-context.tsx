@@ -19,6 +19,10 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     if (saved === "es" || saved === "en") setLang(saved);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const toggle = () => {
     setLang((prev) => {
       const next = prev === "es" ? "en" : "es";

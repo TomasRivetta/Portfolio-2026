@@ -9,6 +9,21 @@ import { Reveal } from "./reveal";
 
 const categories: (ProjectCategory | "all")[] = ["all", "backend", "fullstack", "frontend", "learning"];
 
+type CardProps =
+  | ({ as: "a" } & React.AnchorHTMLAttributes<HTMLAnchorElement>)
+  | ({ as: "div" } & React.HTMLAttributes<HTMLDivElement>);
+
+// Los proyectos sin link se muestran igual, pero no son clickeables.
+function Card(props: CardProps) {
+  const base = "card group flex h-full flex-col transition-colors";
+  if (props.as === "a") {
+    const { as: _, ...rest } = props;
+    return <a {...rest} className={`${base} hover:border-accent`} />;
+  }
+  const { as: _, ...rest } = props;
+  return <div {...rest} className={base} />;
+}
+
 export function Projects() {
   const { t, lang } = useLang();
   const [active, setActive] = useState<ProjectCategory | "all">("all");
@@ -39,11 +54,10 @@ export function Projects() {
         <div className="grid gap-6 md:grid-cols-2">
           {filtered.map((project, i) => (
             <Reveal key={project.id} delay={(i % 2) * 0.05}>
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noreferrer"
-                className="card group flex h-full flex-col transition-colors hover:border-accent"
+              <Card
+                {...(project.link
+                  ? { as: "a", href: project.link, target: "_blank", rel: "noreferrer" }
+                  : { as: "div" })}
               >
                 <div className="relative aspect-video w-full overflow-hidden border-b border-line">
                   <Image
@@ -55,7 +69,7 @@ export function Projects() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <h3 className="mb-1 font-bold group-hover:text-accent">{project.title[lang]}</h3>
+                  <h3 className={`mb-1 font-bold ${project.link ? "group-hover:text-accent" : ""}`}>{project.title[lang]}</h3>
                   <p className="mb-3 text-xs text-muted">{project.type[lang]}</p>
                   <p className="mb-4 flex-1 text-sm leading-relaxed text-fg/80">
                     {project.desc[lang]}
@@ -68,7 +82,7 @@ export function Projects() {
                     ))}
                   </div>
                 </div>
-              </a>
+              </Card>
             </Reveal>
           ))}
         </div>

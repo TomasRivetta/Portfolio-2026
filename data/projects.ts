@@ -8,7 +8,7 @@ export type Project = {
   desc: { es: string; en: string };
   tags: string[];
   categories: ProjectCategory[];
-  link: string;
+  link?: string;
   featured?: boolean;
 };
 
@@ -44,15 +44,14 @@ export const projects: Project[] = [
     },
     tags: ["React", "Tailwind CSS", "Python", "Django", "PostgreSQL"],
     categories: ["backend", "fullstack"],
-    link: "#",
     featured: true,
   },
   {
     id: "food",
     image: "/assets/foodReviewers.webp",
     title: {
-      es: "FoodReviewrs – Opiniones de lugares de comida",
-      en: "FoodReviewrs – Food place reviews",
+      es: "FoodReviewers – Opiniones de lugares de comida",
+      en: "FoodReviewers – Food place reviews",
     },
     type: { es: "Proyecto final – Coder House", en: "Final project – Coder House" },
     desc: {
@@ -94,7 +93,7 @@ export const projects: Project[] = [
   },
   {
     id: "pulsoFit",
-    image: "/assets/pulsoFit.png",
+    image: "/assets/pulsoFit.webp",
     title: {
       es: "PulsoFit – App de seguimiento de actividad física",
       en: "PulsoFit – Fitness activity tracking app",
@@ -110,7 +109,7 @@ export const projects: Project[] = [
   },
   {
     id: "tipApp",
-    image: "/assets/tipApp.png",
+    image: "/assets/tipApp.webp",
     title: { es: "TipApp – Calculadora de Propinas", en: "TipApp – Tip Calculator" },
     type: { es: "Aplicación web", en: "Web application" },
     desc: {
